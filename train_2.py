@@ -2,32 +2,32 @@
 import pandas as pd
 import seaborn as sns
 import matplotlib.pyplot as plt
-from sklearn.datasets import load_breast_cancer
+from sklearn.datasets import load_iris
 from sklearn.model_selection import train_test_split
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import accuracy_score, precision_score, recall_score, f1_score, confusion_matrix, classification_report
 
 def train_and_evaluate():
     """
-    Loads breast cancer data, trains a model, and evaluates it with multiple metrics
+    Loads data, trains a model, and evaluates it with multiple metrics
     and a confusion matrix.
     """
-    # 1. Load the Breast Cancer dataset
-    cancer = load_breast_cancer()
-    X = pd.DataFrame(cancer.data, columns=cancer.feature_names)
+    # Load the Iris dataset from scikit-learn to avoid network issues
+    iris = load_iris()
+    X = pd.DataFrame(iris.data, columns=iris.feature_names)
     # Map target numbers to species names for clarity
-    y = pd.Series(cancer.target).map({i: name for i, name in enumerate(cancer.target_names)})
-    class_names = cancer.target_names
+    y = pd.Series(iris.target).map({i: name for i, name in enumerate(iris.target_names)})
+    class_names = iris.target_names
 
     # Split data into training and testing sets
     X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42, stratify=y)
 
     # --- Hyperparameters ---
-    C = 1.0
+    C = 0.1
     solver = "lbfgs"
     
     # Train the Logistic Regression model
-    model = LogisticRegression(C=C, solver=solver, max_iter=300)
+    model = LogisticRegression(C=C, solver=solver, max_iter=200)
     model.fit(X_train, y_train)
 
     # Make predictions on the test set
