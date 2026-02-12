@@ -107,7 +107,7 @@ MLflow ui exploration
 differences between experiments and models
 model comparison
 model registration
-model deployment??
+model deployment
 
 Experiments List: On the left-hand side, you'll see a list of your experiments. In your case, you should see one named "Breast Cancer Classification Tuning" . Click on it.
 Runs Table: In the main view, you will now see a table where each row represents one of your training runs (one for each C value you tested).
@@ -116,10 +116,22 @@ Sort and Compare: You can click on the column headers (e.g., click on "accuracy"
 Drill Down: Click on any individual run (e.g., run_C_0.5) to see all the details for that specific experiment, including the saved model and the confusion matrix plot under the "Artifacts" section.
 
 
+============================
+========== PART 4 ==========
+============================
+Model serving
+You must instrall pyenv first, using the following command
+curl https://pyenv.run | bash
+python -m  pip install virtualenv
+PATH="$HOME/.pyenv/bin:$PATH"
+
+mlflow models serve -m runs:/<run_id>/model -p 5001
+mlflow models serve -m runs:/a6a51e3c39c6442b99db9ed8cd8144e0/model -p 5001
+curl http://127.0.0.1:5001/invocations -H "Content-Type:application/json"  --data '{"inputs": [[1, 2], [3, 4], [5, 6]]}'
 
 ##############################################
 ########## Possible Errors and FAQ ###########
-
+##############################################
 
 If you got the following error: 
 ImportError: cannot import name 'ComplexWarning' from 'numpy.core.numeric' (/Users/duangdaowichadakul/miniforge3/lib/python3.10/site-packages/numpy/core/numeric.py)
